@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Bugiongrep | Runtime Secret Detection for Python Apps</title>
+    <meta
+        name="description"
+        content="Bugiongrep detects and masks secrets in logs, payloads, and JSON-like objects before they leak across your application runtime."
+    >
+    <link rel="canonical" href="https://bgngrep.com/">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Bugiongrep | Runtime Secret Detection for Python Apps">
+    <meta
+        property="og:description"
+        content="Scan text and objects, detect API keys and tokens, and mask sensitive values before they hit logs or downstream systems."
+    >
+    <meta property="og:url" content="https://bgngrep.com/">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Bugiongrep | Runtime Secret Detection for Python Apps">
+    <meta
+        name="twitter:description"
+        content="Runtime secret detection and masking for Python services, workers, APIs, and pipelines."
+    >
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Space+Grotesk:wght@400;500;700&display=swap"
+        rel="stylesheet"
+    >
+    <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+    <div class="page-shell">
+        <header class="site-header">
+            <a class="brand" href="#top" aria-label="Bugiongrep home">
+                <span class="brand-mark">B</span>
+                <span class="brand-text">
+                    <strong>Bugiongrep</strong>
+                    <span>bgngrep.com</span>
+                </span>
+            </a>
+            <nav class="site-nav" aria-label="Primary navigation">
+                <a href="#why">Why runtime</a>
+                <a href="#quickstart">Quick start</a>
+                <a href="#capabilities">Capabilities</a>
+            </nav>
+        </header>
+
+        <main id="top">
+            <section class="hero">
+                <div class="hero-copy">
+                    <p class="eyebrow">Runtime secret detection for production paths</p>
+                    <h1>Catch secrets in motion before they land in logs, queues, traces, or payload archives.</h1>
+                    <p class="lede">
+                        Bugiongrep is a lightweight Python library for detecting and masking secrets inside live
+                        application traffic. Scan plain text, JSON-like objects, and operational messages without
+                        relying on repository-only analysis.
+                    </p>
+                    <div class="hero-actions">
+                        <a class="button button-primary" href="#quickstart">See quick start</a>
+                        <a class="button button-secondary" href="https://github.com/maccogn/bugiongrep">Browse repository</a>
+                    </div>
+                    <ul class="signal-list" aria-label="Key project highlights">
+                        <li>Built-in detection rules for AWS keys, GitHub tokens, OpenAI keys, passwords, and connection strings</li>
+                        <li>Masking strategies for full redaction, partial masking, and custom policies</li>
+                        <li>Object-aware scanning for nested dictionaries and lists</li>
+                    </ul>
+                </div>
+
+                <aside class="hero-panel" aria-label="Example output">
+                    <div class="terminal-chrome">
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                    </div>
+                    <p class="terminal-label">example runtime scan</p>
+                    <pre><code>from bugiongrep import BugiongrepScanner
+
+scanner = BugiongrepScanner()
+text = "GitHub token: ghp_1234567890abcdef1234567890abcdef123"
+
+result = scanner.scan(text)
+masked = scanner.scan_and_mask(text)
+
+print(result.secret_count)
+print(masked)
+
+# 1
+# GitHub token: [REDACTED:token]</code></pre>
+                </aside>
+            </section>
+
+            <section class="metrics" aria-label="Project strengths">
+                <article>
+                    <strong>1 integration point</strong>
+                    <p>Instantiate the scanner once and use it across loggers, middleware, workers, or data pipelines.</p>
+                </article>
+                <article>
+                    <strong>3 scanning modes</strong>
+                    <p>Scan raw text, return masked output directly, or recurse through JSON-serializable objects.</p>
+                </article>
+                <article>
+                    <strong>Rule-driven</strong>
+                    <p>Load built-in patterns or bring your own JSON and YAML rule files without changing the API.</p>
+                </article>
+            </section>
+
+            <section class="section two-column" id="why">
+                <div>
+                    <p class="section-kicker">Why runtime</p>
+                    <h2>Repository scanners help before deploy. Bugiongrep helps after code is already running.</h2>
+                </div>
+                <div class="body-copy">
+                    <p>
+                        Secrets often surface in operational paths: request logs, debugging traces, third-party payloads,
+                        exception messages, or structured job data. Those leaks happen after source code review has ended.
+                    </p>
+                    <p>
+                        Bugiongrep focuses on that gap. It gives application teams a direct runtime API so sensitive values
+                        can be detected, categorized, and masked before they spread into observability systems or storage.
+                    </p>
+                </div>
+            </section>
+
+            <section class="section" id="capabilities">
+                <div class="section-heading">
+                    <p class="section-kicker">Capabilities</p>
+                    <h2>Built for application paths that move fast and fail loudly.</h2>
+                </div>
+                <div class="card-grid">
+                    <article class="feature-card">
+                        <h3>Pattern-backed detection</h3>
+                        <p>Uses compiled regex rules with confidence scoring, secret types, subtypes, and severity labels.</p>
+                    </article>
+                    <article class="feature-card">
+                        <h3>Masking with context control</h3>
+                        <p>Generate masked text immediately and keep operational outputs useful without exposing raw values.</p>
+                    </article>
+                    <article class="feature-card">
+                        <h3>JSON-like object scanning</h3>
+                        <p>Walk nested dictionaries and lists recursively so API payloads and job bodies are handled consistently.</p>
+                    </article>
+                    <article class="feature-card">
+                        <h3>Confidence thresholds</h3>
+                        <p>Tune how aggressive detection should be, then filter lower-confidence matches for your environment.</p>
+                    </article>
+                    <article class="feature-card">
+                        <h3>Custom rule loading</h3>
+                        <p>Load YAML or JSON rules when your internal token formats go beyond the bundled pattern set.</p>
+                    </article>
+                    <article class="feature-card">
+                        <h3>Drop-in Python API</h3>
+                        <p>Keep adoption simple with a small public surface centered around one scanner instance.</p>
+                    </article>
+                </div>
+            </section>
+
+            <section class="section quickstart" id="quickstart">
+                <div class="section-heading split-heading">
+                    <div>
+                        <p class="section-kicker">Quick start</p>
+                        <h2>Install it, scan text, mask results.</h2>
+                    </div>
+                    <button class="copy-button" type="button" data-copy-target="quickstart-snippet">Copy snippet</button>
+                </div>
+
+                <pre class="code-block"><code id="quickstart-snippet">pip install bugiongrep
+
+from bugiongrep import BugiongrepScanner
+
+scanner = BugiongrepScanner()
+
+text = "AWS key: AKIAIOSFODNN7EXAMPLE"
+result = scanner.scan(text)
+
+if result.has_secrets:
+    print(result.secret_count)
+    print(scanner.scan_and_mask(text))</code></pre>
+
+                <div class="steps-grid" aria-label="Usage flow">
+                    <article>
+                        <span>01</span>
+                        <h3>Scan runtime text</h3>
+                        <p>Inspect log lines, payloads, or error messages before they are emitted or persisted.</p>
+                    </article>
+                    <article>
+                        <span>02</span>
+                        <h3>Classify the finding</h3>
+                        <p>Each match carries a secret type, subtype, confidence score, and source position metadata.</p>
+                    </article>
+                    <article>
+                        <span>03</span>
+                        <h3>Mask and continue</h3>
+                        <p>Return safe output while preserving the surrounding content your team still needs for debugging.</p>
+                    </article>
+                </div>
+            </section>
+
+            <section class="section audience">
+                <div class="section-heading">
+                    <p class="section-kicker">Where it fits</p>
+                    <h2>Useful anywhere secrets can escape through application behavior.</h2>
+                </div>
+                <div class="audience-grid">
+                    <article>
+                        <h3>APIs and middleware</h3>
+                        <p>Mask request bodies, headers, and exception payloads before structured logging or tracing.</p>
+                    </article>
+                    <article>
+                        <h3>Workers and queues</h3>
+                        <p>Protect job messages and retry diagnostics where raw payloads often get copied across systems.</p>
+                    </article>
+                    <article>
+                        <h3>ETL and data tooling</h3>
+                        <p>Filter connection strings, tokens, and passwords as records move through ingestion pipelines.</p>
+                    </article>
+                </div>
+            </section>
+        </main>
+
+        <footer class="site-footer">
+            <p>Bugiongrep is a runtime-first secret detection library for Python applications.</p>
+            <div>
+                <a href="https://bgngrep.com/">bgngrep.com</a>
+                <a href="https://github.com/maccogn/bugiongrep">Repository</a>
+            </div>
+        </footer>
+    </div>
+
+    <script>
+        const copyButton = document.querySelector(".copy-button");
+        const targetId = copyButton?.dataset.copyTarget;
+        const targetElement = targetId ? document.getElementById(targetId) : null;
+
+        if (copyButton && targetElement) {
+            copyButton.addEventListener("click", async () => {
+                const originalLabel = copyButton.textContent;
+
+                try {
+                    await navigator.clipboard.writeText(targetElement.textContent.trim());
+                    copyButton.textContent = "Copied";
+                } catch (error) {
+                    copyButton.textContent = "Copy failed";
+                }
+
+                window.setTimeout(() => {
+                    copyButton.textContent = originalLabel;
+                }, 1600);
+            });
+        }
+    </script>
+</body>
+</html>
